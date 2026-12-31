@@ -164,7 +164,8 @@
                 },
                 "skip_crc": {
                     "type": "boolean",
-                    "description": "Skip Coltron CRC analysis"
+                    "description": "Skip core regulatory circuitry (CRC) analysis",
+                    "help_text": "CRC runs when a genome FASTA (`--fasta`) is given and ROSE2 is not skipped. It does not depend on `--skip_motifs`."
                 },
                 "skip_great": {
                     "type": "boolean",

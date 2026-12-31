@@ -87,11 +87,15 @@ nextflow run nf-core/enhancerflow -profile test,docker
 
 Results are written to the directory specified by `--outdir`. Depending on the enabled analyses, output includes:
 
+- QC: alignment statistics, fraction of reads in peaks (FRiP) and a read-enrichment fingerprint (`qc/`)
 - ROSE2 enhancer and super-enhancer calls and constituent regions
 - deepTools signal tracks, matrices, and plots
 - Motif, CRC, and functional annotation results
 - Cross-condition comparison tables and visualisations
-- MultiQC report and pipeline metadata under `pipeline_info/`
+- A MultiQC report (`multiqc/`): one General Statistics row per sample with QC and key results
+  (pass/warn/fail), then one view across all samples per analysis, each naming the folder with
+  the per-sample files
+- Pipeline metadata under `pipeline_info/`
 
 ## Documentation
 

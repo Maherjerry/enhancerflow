@@ -10,6 +10,7 @@ components:
   - deeptools_computematrix
   - deeptools_plotprofile
   - deeptools_plotheatmap
+  - deeptools_plotfingerprint
 input:
   - ch_bams:
       type: channel
@@ -36,6 +37,18 @@ output:
       type: file
       description: Heatmap PDFs
       pattern: "*_heatmap.pdf"
+  - profile_tables:
+      type: file
+      description: Profile values per region set (SEs, TEs), for the MultiQC report
+      pattern: "*.plotProfile.tab"
+  - fingerprint_counts:
+      type: file
+      description: plotFingerprint read counts per bin (shown in the MultiQC report)
+      pattern: "*.plotFingerprint.raw.txt"
+  - fingerprint_metrics:
+      type: file
+      description: plotFingerprint quality metrics (synthetic JS distance goes to General Statistics)
+      pattern: "*.plotFingerprint.qcmetrics.txt"
   - versions:
       type: file
       description: File containing software versions

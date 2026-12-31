@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Citations of the tools that ran in the MultiQC methods description
 - nf-test for MULTIQC_CUSTOM_CONTENT
 - `--fragment_size` (hidden), used by the nf-core plotFingerprint module
+- CI job that runs the nf-test tests of the nf-core modules this pipeline patches, which the nf-test configuration skips
 
 ### `Fixed`
 
@@ -68,7 +69,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed HOMER_ANNOTATEPEAKS reporting HOMER `4.11` whatever its container holds: it reads the version from HOMER's `config.txt`, as HOMER_FINDMOTIFSGENOME does (nf-core module patch, which also records the module's earlier local change)
 - Fixed the log message when only one sample has a condition (it said that no sample had one)
 - Fixed the MultiQC report links to github.com/nf-core/enhancerflow and nf-co.re, which do not exist: the report comment and the methods section link to github.com/khan-lab/enhancerflow
+- Rewrote the samplesheet section of `docs/usage.md`, which described nf-core's FastQ samplesheet and repeated sample IDs; the samplesheet errors say that a label must not be a number alone
+- Added `--skip_rose2` and `--debug_meta` to the parameter schema, removed the unused `fai`, `gene_bed` and `blacklist` parameters, regenerated the nf-core logos at their template sizes and removed a stray `README.md.bak` (nf-core lint)
+- Synced the RO-Crate description (`ro-crate-metadata.json`) with `README.md`: it still held the nf-core template README
+- Listed in each local subworkflow's `meta.yml` the modules it includes (`components`), nf-core modules as `tool/subtool`; removed `extract_constituents`, which no workflow includes
+- Corrected the `input` and `output` sections of the local subworkflows' `meta.yml` files, which no longer matched what the subworkflows take and emit
 - Removed the link of the MultiQC report's workflow summary section to github.com/nf-core/enhancerflow, which does not exist, until the pipeline's repository is decided
+- `README.md` and `docs/usage.md` say that `--contrastsheet` is not supported in this version: a run with it stops at start-up
 
 ### `Dependencies`
 

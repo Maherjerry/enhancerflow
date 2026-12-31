@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--motif_db` parameter for custom motif database (defaults to JASPAR in MEME container)
 - DEEPTOOLS_BAMCOVERAGE step to convert BAMs to bigWigs before computeMatrix
 - Both SE and TE BED regions passed to computeMatrix
+- SPLIT_FASTA and REFSEQ_TO_SYMBOLS modules to prepare the CRC inputs (per-chromosome FASTA folder; gene symbols instead of RefSeq IDs)
 
 ### `Fixed`
 
@@ -44,6 +45,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the INTERVENE pairwise options, heatmap output pattern, container tag and version string
 - Fixed the COMPARISON selectors in `conf/modules.config`, which did not match the full process names
 - Fixed samples with a blank or missing `condition` being compared, alone and as a `no_condition` group: they are now left out of the comparison, which needs condition metadata
+- Replaced COLTRON with CRC (linlabcode/CRC): the COLTRON image held Coltron 1.0.2, which has neither the module's options nor hg38
+- CRC_ANALYSIS no longer depends on `--skip_motifs` (it has its own motif search); it runs when `--fasta` is given unless `--skip_crc` or `--skip_rose2` is set
+- CRC_ANALYSIS warns and skips samples without super-enhancers after checking the mapping table against ROSE2 calls. Invalid or inconsistent tables stop the run.
+- CRC runs with a fixed Python hash seed: of the cliques tied at its 100-clique cut, crc exported a different set in each run
 - Stopped publishing the sorted comparison BEDs (intermediate files)
 - Fixed HOMER_ANNOTATEPEAKS reporting HOMER `4.11` whatever its container holds: it reads the version from HOMER's `config.txt`, as HOMER_FINDMOTIFSGENOME does (nf-core module patch, which also records the module's earlier local change)
 - Fixed the log message when only one sample has a condition (it said that no sample had one)
@@ -53,8 +58,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MEME suite (FIMO, SEA) via `ghcr.io/khan-lab/meme`
 - HOMER v5.1 via `docker.io/asntech/homer:v5.1`
 - nf-core `find/concatenate` module
+- CRC 2.0.0a1 via `ghcr.io/khan-lab/crc` (replaces `shin111/coltron`)
 
 ### `Deprecated`
+
+- Removed the COLTRON module
 
 ## v1.0.0dev - [date]
 

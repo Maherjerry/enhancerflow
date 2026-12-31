@@ -15,7 +15,7 @@ The main analysis includes:
 - Super-enhancer and typical-enhancer identification from peak files using ROSE2
 - Signal visualisation with deepTools
 - Motif discovery and enrichment analysis with HOMER, FIMO, and SEA
-- Cis-regulatory circuitry analysis with Coltron
+- Core regulatory circuitry analysis with CRC
 - Functional annotation with rGREAT
 - Optional cross-condition comparison of enhancer sets and signal tracks
 - MultiQC reporting and software-version collection

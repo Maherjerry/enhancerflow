@@ -111,13 +111,17 @@ workflow ENHANCERFLOW {
     }
 
     //
-    // SUBWORKFLOW: CRC Analysis with Coltron
+    // SUBWORKFLOW: CRC Analysis with CRC (super-enhancer genes from ROSE2, motifs in the sample's peaks)
+    // Needs ROSE2's tables and a genome FASTA; independent of --skip_motifs
     //
-    if (!params.skip_crc && !params.skip_motifs && params.fasta) {
+    if (!params.skip_crc && !params.skip_rose2 && params.fasta) {
         CRC_ANALYSIS (
+            SUPERENHANCER_CALLING.out.super_region_to_gene,
             SUPERENHANCER_CALLING.out.all_enhancers,
-            MOTIF_ANALYSIS.out.constituents,
+            SUPERENHANCER_CALLING.out.super_gene_to_region,
+            ch_samplesheet.map { meta, peaks, _bam, _control_bam -> [meta, peaks] },
             ch_fasta,
+            ch_gtf,
             params.genome
         )
         ch_versions = ch_versions.mix(CRC_ANALYSIS.out.versions)

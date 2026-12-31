@@ -66,10 +66,13 @@ process ROSE2 {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     mkdir -p ${prefix}
-    touch ${prefix}/${prefix}_AllStitched.table.txt
+    printf 'REGION_ID\\tCHROM\\tSTART\\tSTOP\\tNUM_LOCI\\tCONSTITUENT_SIZE\\tsignal\\tstitchedPeakRank\\tisSuper\\n1_stub_lociStitched\\tchr1\\t1000\\t2000\\t1\\t1000\\t42\\t1\\t1\\n' \\
+        > ${prefix}/${prefix}_AllStitched.table.txt
     touch ${prefix}/${prefix}_SuperStitched.table.txt
     touch ${prefix}/${prefix}_Plot_points.png
-    touch ${prefix}/${prefix}_SuperStitched.table_REGION_TO_GENE.txt
+    # one super-enhancer row: CRC_ANALYSIS leaves out samples whose table has none
+    printf 'REGION_ID\\tCHROM\\tSTART\\tSTOP\\tNUM_LOCI\\tCONSTITUENT_SIZE\\tOVERLAP_GENES\\tPROXIMAL_GENES\\tCLOSEST_GENE\\tstitchedPeakRank\\tisSuper\\n1_stub_lociStitched\\tchr1\\t1000\\t2000\\t1\\t1000\\t\\t\\t\\t1\\t1\\n' \\
+        > ${prefix}/${prefix}_SuperStitched.table_REGION_TO_GENE.txt
     touch ${prefix}/${prefix}_SuperStitched.table_GENE_TO_REGION.txt
     touch ${prefix}/${prefix}_SuperStitched.table.table_withGENES.txt
     touch ${prefix}/${prefix}_AllStitched.table_REGION_TO_GENE.txt

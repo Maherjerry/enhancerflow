@@ -30,8 +30,8 @@
                     "schema": "assets/schema_contrastsheet.json",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.csv$",
-                    "description": "Path to comma-separated file defining differential analysis contrasts.",
-                    "help_text": "Optional. Specify contrasts for differential analysis. Format: contrast,case,control. Groups are defined as condition (or condition:timepoint if timepoint column exists in samplesheet).",
+                    "description": "Not supported in this version: a run with it stops at start-up. Path to a comma-separated file of contrasts.",
+                    "help_text": "Not supported in this version: a run with `--contrastsheet` stops at start-up, and no step does a differential analysis (with the parsing fixed it would only write a design summary). Intended format: contrast,case,control. Groups are defined as condition (or condition:timepoint if timepoint column exists in samplesheet). The comparison between conditions does not need it: it groups the samples by condition.",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "outdir": {
@@ -174,6 +174,10 @@
                 "skip_comparison": {
                     "type": "boolean",
                     "description": "Skip cross-condition comparison analysis"
+                },
+                "skip_rose2": {
+                    "type": "boolean",
+                    "description": "Skip super-enhancer calling with ROSE2, and the steps that use its super-enhancers"
                 },
                 "overlap_fraction": {
                     "type": "number",
@@ -321,6 +325,12 @@
                     "description": "Boolean whether to validate parameters against the schema at runtime",
                     "default": true,
                     "fa_icon": "fas fa-check-square",
+                    "hidden": true
+                },
+                "debug_meta": {
+                    "type": "boolean",
+                    "description": "Print the metadata read from the samplesheet for each sample",
+                    "fa_icon": "fas fa-bug",
                     "hidden": true
                 },
                 "pipelines_testdata_base_path": {

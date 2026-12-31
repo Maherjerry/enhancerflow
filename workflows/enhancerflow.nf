@@ -92,7 +92,7 @@ workflow ENHANCERFLOW {
     //
     // Prepare motif database (default uses container-internal JASPAR path)
     //
-    ch_motif_db = params.motif_db ? Channel.fromPath(params.motif_db, checkIfExists: true) : Channel.value([])
+    ch_motif_db = params.motif_db ? Channel.value(file(params.motif_db, checkIfExists: true)) : Channel.value([])
 
     //
     // SUBWORKFLOW: Motif Analysis with HOMER, FIMO, and SEA

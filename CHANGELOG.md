@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CRC_ANALYSIS no longer depends on `--skip_motifs` (it has its own motif search); it runs when `--fasta` is given unless `--skip_crc` or `--skip_rose2` is set
 - CRC_ANALYSIS warns and skips samples without super-enhancers after checking the mapping table against ROSE2 calls. Invalid or inconsistent tables stop the run.
 - CRC runs with a fixed Python hash seed: of the cliques tied at its 100-clique cut, crc exported a different set in each run
+- Fixed a custom `--motif_db` reaching only the first sample
+- Fixed the SE and TE FASTA files overwriting each other in `motif_analysis/fasta/`
 - Stopped publishing the sorted comparison BEDs (intermediate files)
 - Fixed HOMER_ANNOTATEPEAKS reporting HOMER `4.11` whatever its container holds: it reads the version from HOMER's `config.txt`, as HOMER_FINDMOTIFSGENOME does (nf-core module patch, which also records the module's earlier local change)
 - Fixed the log message when only one sample has a condition (it said that no sample had one)

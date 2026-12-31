@@ -225,6 +225,7 @@ workflow COMPARISON {
     condition_heatmap    = INTERVENE_CONDITIONS.out.heatmap         // channel: [ meta, path ]
     merged_ses           = MERGE_BY_CONDITION.out.bed               // channel: [ meta, bed ]
     correlation_heatmap  = DEEPTOOLS_PLOTCORRELATION.out.pdf        // channel: [ meta, path ]
+    correlation_matrix   = DEEPTOOLS_PLOTCORRELATION.out.matrix     // channel: [ meta, tab ]
     multi_heatmap        = DEEPTOOLS_PLOTHEATMAP.out.pdf            // channel: [ meta, path ]
     multi_profile        = DEEPTOOLS_PLOTPROFILE.out.pdf            // channel: [ meta, path ]
     versions             = ch_versions                               // channel: [ path ]

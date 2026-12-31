@@ -22,6 +22,7 @@ include { COMPARISON                  } from '../subworkflows/local/comparison/m
 include { GENERATE_DESIGN_SUMMARY     } from '../modules/local/generate_design_summary/main'
 include { FRIP_SCORE                  } from '../modules/local/frip_score/main'
 include { MULTIQC_CUSTOM_CONTENT      } from '../modules/local/multiqc_custom_content/main'
+include { UNIQUE_PEAK_NAMES           } from '../modules/local/unique_peak_names/main'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -66,10 +67,26 @@ workflow ENHANCERFLOW {
     ch_gtf   = params.gtf   ? Channel.value(file(params.gtf, checkIfExists: true))   : Channel.value([])
 
     //
+    // MODULE: one plain peak file per sample in which every peak has a unique name
+    // (ROSE2 merges peaks that share a name; ROSE_TO_BEDS and CRC do not read gzip)
+    //
+    UNIQUE_PEAK_NAMES (
+        ch_samplesheet.map { meta, peaks, _bam, _control_bam -> [meta, peaks] }
+    )
+    ch_versions = ch_versions.mix(UNIQUE_PEAK_NAMES.out.versions.first())
+    UNIQUE_PEAK_NAMES.out.mapping.subscribe { meta, mapping ->
+        log.warn "Peak names in the peak file of '${meta.id}' are missing or repeated: every peak was renamed peak_<n> in file order (old and new names: ${params.outdir}/rose2/${meta.id}/${mapping.name})"
+    }
+    ch_samples = ch_samplesheet
+        .map { meta, _peaks, bam, control_bam -> [meta, bam, control_bam] }
+        .join(UNIQUE_PEAK_NAMES.out.peaks, by: [0])
+        .map { meta, bam, control_bam, peaks -> [meta, peaks, bam, control_bam] }
+
+    //
     // SUBWORKFLOW: Super-Enhancer Calling with ROSE2
     //
     SUPERENHANCER_CALLING (
-        ch_samplesheet,
+        ch_samples,
         //ch_gtf,
         params.genome
     )
@@ -83,7 +100,7 @@ workflow ENHANCERFLOW {
     )
 
     FRIP_SCORE (
-        ch_samplesheet.map { meta, peaks, bam, _control_bam -> [meta, bam, peaks] }
+        ch_samples.map { meta, peaks, bam, _control_bam -> [meta, bam, peaks] }
     )
     ch_versions = ch_versions.mix(FRIP_SCORE.out.versions.first())
 
@@ -147,7 +164,7 @@ workflow ENHANCERFLOW {
             SUPERENHANCER_CALLING.out.super_region_to_gene,
             SUPERENHANCER_CALLING.out.all_enhancers,
             SUPERENHANCER_CALLING.out.super_gene_to_region,
-            ch_samplesheet.map { meta, peaks, _bam, _control_bam -> [meta, peaks] },
+            ch_samples.map { meta, peaks, _bam, _control_bam -> [meta, peaks] },
             ch_fasta,
             ch_gtf,
             params.genome

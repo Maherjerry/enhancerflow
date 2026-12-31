@@ -37,6 +37,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guarded CRC_ANALYSIS to only run when fasta is provided
 - Fixed GENERATE_DESIGN_SUMMARY output referencing script-local `prefix`, which fails to compile with the Nextflow 26.04+ strict syntax parser
 - Bumped nf-schema to 2.7.3 so CLI boolean/integer parameters pass validation with the Nextflow 26.04+ syntax parser (minimum Nextflow is now 25.10.0)
+- Fixed the software versions of HOMER, rGREAT and ROSE2 in the MultiQC report
+- Fixed the RGREAT stub not creating its output folder
+- Fixed HOMER_ANNOTATEPEAKS reporting HOMER `4.11` whatever its container holds: it reads the version from HOMER's `config.txt`, as HOMER_FINDMOTIFSGENOME does (nf-core module patch, which also records the module's earlier local change)
 
 ### `Dependencies`
 

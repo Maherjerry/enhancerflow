@@ -55,9 +55,10 @@ process ROSE2 {
         --stitch ${stitch} \\
         ${args}
 
+    # package version: pyrose2 2.0.1 still prints 2.0.0 for `rose2 --version`
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        rose2: \$(echo "1.0")
+        rose2: \$(python3 -c "import importlib.metadata as m; print(m.version('pyrose2'))")
     END_VERSIONS
     """
 
@@ -77,7 +78,7 @@ process ROSE2 {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        rose2: 1.0
+        rose2: 2.0.1
     END_VERSIONS
     """
 }

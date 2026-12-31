@@ -40,20 +40,22 @@ process RGREAT {
     # Write version information
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-    rgreat: \$(Rscript -e 'cat(as.character(utils::packageVersion("rGREAT")))')
-    r: \$(Rscript -e 'cat(R.version.string)')
+        rgreat: \$(Rscript -e 'cat(as.character(utils::packageVersion("rGREAT")))')
+        r-base: \$(Rscript -e 'cat(as.character(getRversion()))')
     END_VERSIONS
     """
 
     stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
+    mkdir -p ${prefix}
     touch ${prefix}/${prefix}_great_enrichment.tsv
     touch ${prefix}/${prefix}_great_volcano.pdf
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        rgreat: 2.4.0
+        rgreat: 2.10.0
+        r-base: 4.5.2
     END_VERSIONS
     """
 }

@@ -37,12 +37,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guarded CRC_ANALYSIS to only run when fasta is provided
 - Fixed the software versions of HOMER, rGREAT and ROSE2 in the MultiQC report
 - Fixed the RGREAT stub not creating its output folder
+- Fixed COMPARISON passing several BED files to `bedtools sort` (now concatenated first with FIND_CONCATENATE)
+- Fixed the plotCorrelation input: multiBigwigSummary at the union SE regions (nf-core module patched for its BED-file mode)
+- Fixed the INTERVENE pairwise options, heatmap output pattern, container tag and version string
+- Fixed the COMPARISON selectors in `conf/modules.config`, which did not match the full process names
+- Fixed samples with a blank or missing `condition` being compared, alone and as a `no_condition` group: they are now left out of the comparison, which needs condition metadata
+- Stopped publishing the sorted comparison BEDs (intermediate files)
 - Fixed HOMER_ANNOTATEPEAKS reporting HOMER `4.11` whatever its container holds: it reads the version from HOMER's `config.txt`, as HOMER_FINDMOTIFSGENOME does (nf-core module patch, which also records the module's earlier local change)
+- Fixed the log message when only one sample has a condition (it said that no sample had one)
 
 ### `Dependencies`
 
 - MEME suite (FIMO, SEA) via `ghcr.io/khan-lab/meme`
 - HOMER v5.1 via `docker.io/asntech/homer:v5.1`
+- nf-core `find/concatenate` module
 
 ### `Deprecated`
 

@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--motif_db` parameter for custom motif database (defaults to JASPAR in MEME container)
 - DEEPTOOLS_BAMCOVERAGE step to convert BAMs to bigWigs before computeMatrix
 - Both SE and TE BED regions passed to computeMatrix
+- `UNIQUE_PEAK_NAMES` module: gives every peak a unique name (`peak_<n>`) when names are missing or repeated, and decompresses gzipped peak files, before ROSE2, ROSE_TO_BEDS, FRIP_SCORE and CRC
 - SPLIT_FASTA and REFSEQ_TO_SYMBOLS modules to prepare the CRC inputs (per-chromosome FASTA folder; gene symbols instead of RefSeq IDs)
 - QC steps for the report: SAMTOOLS_FLAGSTAT, FRIP_SCORE and deepTools plotFingerprint, published in `qc/`
 - MULTIQC_CUSTOM_CONTENT module: one General Statistics row per sample with a pass/warn/fail QC verdict, and one cross-sample section per analysis
@@ -59,6 +60,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the SE and TE FASTA files overwriting each other in `motif_analysis/fasta/`
 - Stopped publishing the sorted comparison BEDs (intermediate files)
 - Stopped publishing the BAM indexes (copies of inputs)
+- Fixed peaks with a missing or repeated name being merged by ROSE2, so that their signal was lost (e.g. ENCODE peak files, whose names are all `.`)
+- Fixed gzipped peak files, which the samplesheet accepts, failing in ROSE_TO_BEDS (UNIQUE_PEAK_NAMES now gives every step a decompressed copy)
+- Fixed ROSE_TO_BEDS not finding its script in Docker or Singularity unless the inputs shared a folder with the pipeline (the script is now a module binary in `resources/usr/bin`)
+- Fixed the BAM index of a sample whose ID ends in `_control` being taken for a control BAM index, which stopped the run (control BAMs are now marked in their meta map)
+- Duplicate sample IDs in the samplesheet are now rejected: rows that shared an ID were joined in arbitrary order, so ROSE2 ran once, on the files of one row or a mix of both
 - Fixed HOMER_ANNOTATEPEAKS reporting HOMER `4.11` whatever its container holds: it reads the version from HOMER's `config.txt`, as HOMER_FINDMOTIFSGENOME does (nf-core module patch, which also records the module's earlier local change)
 - Fixed the log message when only one sample has a condition (it said that no sample had one)
 - Fixed the MultiQC report links to github.com/nf-core/enhancerflow and nf-co.re, which do not exist: the report comment and the methods section link to github.com/khan-lab/enhancerflow

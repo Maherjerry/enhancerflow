@@ -26,6 +26,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - DEEPTOOLS_BAMCOVERAGE step to convert BAMs to bigWigs before computeMatrix
 - Both SE and TE BED regions passed to computeMatrix
 - SPLIT_FASTA and REFSEQ_TO_SYMBOLS modules to prepare the CRC inputs (per-chromosome FASTA folder; gene symbols instead of RefSeq IDs)
+- QC steps for the report: SAMTOOLS_FLAGSTAT, FRIP_SCORE and deepTools plotFingerprint, published in `qc/`
+- MULTIQC_CUSTOM_CONTENT module: one General Statistics row per sample with a pass/warn/fail QC verdict, and one cross-sample section per analysis
+- Citations of the tools that ran in the MultiQC methods description
+- nf-test for MULTIQC_CUSTOM_CONTENT
+- `--fragment_size` (hidden), used by the nf-core plotFingerprint module
 
 ### `Fixed`
 
@@ -49,10 +54,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CRC_ANALYSIS warns and skips samples without super-enhancers after checking the mapping table against ROSE2 calls. Invalid or inconsistent tables stop the run.
 - CRC runs with a fixed Python hash seed: of the cliques tied at its 100-clique cut, crc exported a different set in each run
 - Fixed a custom `--motif_db` reaching only the first sample
+- Fixed the deepTools profile and heatmap labels for enhancers ("start"/"end" instead of "TSS"/"TES")
 - Fixed the SE and TE FASTA files overwriting each other in `motif_analysis/fasta/`
 - Stopped publishing the sorted comparison BEDs (intermediate files)
+- Stopped publishing the BAM indexes (copies of inputs)
 - Fixed HOMER_ANNOTATEPEAKS reporting HOMER `4.11` whatever its container holds: it reads the version from HOMER's `config.txt`, as HOMER_FINDMOTIFSGENOME does (nf-core module patch, which also records the module's earlier local change)
 - Fixed the log message when only one sample has a condition (it said that no sample had one)
+- Fixed the MultiQC report links to github.com/nf-core/enhancerflow and nf-co.re, which do not exist: the report comment and the methods section link to github.com/khan-lab/enhancerflow
+- Removed the link of the MultiQC report's workflow summary section to github.com/nf-core/enhancerflow, which does not exist, until the pipeline's repository is decided
 
 ### `Dependencies`
 
@@ -61,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MEME suite (FIMO, SEA) via `ghcr.io/khan-lab/meme`
 - HOMER v5.1 via `docker.io/asntech/homer:v5.1`
 - nf-core `find/concatenate` module
+- nf-core `samtools/flagstat` module
 - CRC 2.0.0a1 via `ghcr.io/khan-lab/crc` (replaces `shin111/coltron`)
 
 ### `Deprecated`

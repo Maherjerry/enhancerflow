@@ -27,7 +27,7 @@ input:
         pattern: "*.{bed,bed.gz}"
   - - overlap_fraction:
         type: number
-        description: Minimum reciprocal overlap fraction (0.0-1.0)
+        description: Minimum reciprocal overlap fraction (0.0-1.0) for the pairwise Jaccard; 0 means any overlap
 output:
   - output_dir:
       - meta:
@@ -64,10 +64,10 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. [ id:'test' ]
-      - ${prefix}/Intervene_pairwise.pdf:
+      - ${prefix}/Intervene_pairwise*.pdf:
           type: file
           description: Pairwise intersection heatmap
-          pattern: "*_pairwise.pdf"
+          pattern: "*_pairwise*.pdf"
   - versions:
       - versions.yml:
           type: file

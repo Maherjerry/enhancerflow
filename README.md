@@ -33,6 +33,7 @@ Containerised execution is recommended for reproducibility.
 ## Input samplesheet
 
 The input samplesheet is a comma-separated file. The required columns are `sample`, `peaks`, and `bam`. `control_bam` is optional. `condition` and `timepoint` can be supplied to enable grouped comparisons.
+Samples without a `condition` are left out of the cross-condition comparison.
 
 ```csv
 sample,condition,timepoint,bam,peaks,control_bam

@@ -3,7 +3,7 @@ process ROSE2 {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    
+
     container 'ghcr.io/khan-lab/rose:2.0.1'
 
     input:
@@ -34,7 +34,7 @@ process ROSE2 {
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     def control = control_bam && control_bam.name != 'NO_FILE' ? "-c ${control_bam}" : ""
-    def stitch = params.stitch_distance ?: 12500 
+    def stitch = params.stitch_distance ?: 12500
     def tss = params.tss_exclusion ?: 2500
     // rose2 puts -g/--genome and --custom in an argparse mutually-exclusive
     // group, and -g only accepts {MM8,MM9,MM10,HG18,HG19,HG38}. For an

@@ -35,6 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed COMPARISON subworkflow name collision in bedtools merge (sort/merge meta.id remapping)
 - Added minimum sample guards in COMPARISON subworkflow (skip with <2 samples)
 - Guarded CRC_ANALYSIS to only run when fasta is provided
+- Fixed the software versions of HOMER, rGREAT and ROSE2 in the MultiQC report
+- Fixed the RGREAT stub not creating its output folder
+- Fixed HOMER_ANNOTATEPEAKS reporting HOMER `4.11` whatever its container holds: it reads the version from HOMER's `config.txt`, as HOMER_FINDMOTIFSGENOME does (nf-core module patch, which also records the module's earlier local change)
 
 ### `Dependencies`
 

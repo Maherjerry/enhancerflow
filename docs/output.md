@@ -93,6 +93,7 @@ process {
   - `*_SuperStitched.table.txt`: the super-enhancers only.
   - `*_REGION_TO_GENE.txt`, `*_GENE_TO_REGION.txt`, `*.table_withGENES.txt`: overlapping, proximal and closest genes of each region, and the regions near each gene.
   - `*_Plot_points.png`: ROSE2's hockey-stick plot.
+  - `<sample>.peak_names.tsv`: only if some peaks in the samplesheet peak file had no name or a repeated one (ROSE2 merges such peaks). All peaks were then renamed `peak_<n>` in file order; the table gives each peak's line, original name and new name.
 - `rose2/beds/`
   - `<sample>_SEs.bed`, `<sample>_TEs.bed`: super-enhancers and typical enhancers.
   - `<sample>_SEs_constituents.bed`, `<sample>_TEs_constituents.bed`: the peaks inside them.

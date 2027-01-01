@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed COMPARISON subworkflow name collision in bedtools merge (sort/merge meta.id remapping)
 - Added minimum sample guards in COMPARISON subworkflow (skip with <2 samples)
 - Guarded CRC_ANALYSIS to only run when fasta is provided
+- Fixed GENERATE_DESIGN_SUMMARY not compiling with the strict syntax parser, the default in Nextflow 26.10: its output used `prefix`, which was declared with `def` in the script block (it is now set as in the other local modules)
 - Fixed the software versions of HOMER, rGREAT and ROSE2 in the MultiQC report
 - Fixed the RGREAT stub not creating its output folder
 - Fixed COMPARISON passing several BED files to `bedtools sort` (now concatenated first with FIND_CONCATENATE)
@@ -48,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Dependencies`
 
+- nf-schema 2.7.3 (was 2.5.1): with the strict syntax parser, boolean and integer parameters given on the command line (e.g. `--skip_motifs`) reach nf-schema as strings, which 2.5.1 rejects and 2.7.3 casts to their schema types
+- Nextflow 25.10.0 or later (was 25.04.0), which nf-schema 2.7.3 requires
 - MEME suite (FIMO, SEA) via `ghcr.io/khan-lab/meme`
 - HOMER v5.1 via `docker.io/asntech/homer:v5.1`
 - nf-core `find/concatenate` module
